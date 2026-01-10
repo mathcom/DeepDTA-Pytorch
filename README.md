@@ -45,8 +45,8 @@ DeepDTA utilizes two parallel 1D-CNN branches to extract features from drug SMIL
 ├── figs/               # Documentation assets (overview.png)
 ├── models/
 │   ├── network.py      # PyTorch model definition
+│   ├── trainer.py      # High-level training and evaluation logic
 │   └── dataset.py      # Dataset and DataLoader implementation
-├── trainer.py          # High-level training and evaluation logic
 ├── Dockerfile          # Container environment specification
 └── docker-compose.yml  # Multi-container orchestration
 ```
@@ -74,14 +74,13 @@ data/
 Each .csv file must contain the following columns:
 | Column Name | Description | Data Type |
 |---|---|---|
-| Compound | Drug identifier or common name. | String |
 | target_sequence | Full amino acid sequence of the protein. | String |
 | compound_iso_smiles | Isomeric SMILES of the drug compound. | String |
 | affinity | Binding affinity value (e.g., $pK_d$). | Float |
 
 ---
 
-##🛠 Setup & Training
+## 🛠 Setup & Training
 
 ### 1. Launch Environment
 Ensure you have the NVIDIA Container Toolkit installed. Build and start the services:
@@ -105,7 +104,7 @@ from trainer import Trainer
 
 # Initialize components
 model = DeepDTANet(params, num_filters=32, ...)
-trainer = Trainer(model, optimizer, criterion, device, log_dir='./logs')
+trainer = Trainer(model, device, criterion, optimizer, log_dir='./logs')
 
 # Start Training with Early Stopping
 trainer.train(train_loader, valid_loader, n_epochs=100, patience=15)
