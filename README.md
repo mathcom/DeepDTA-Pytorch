@@ -10,7 +10,7 @@ The core algorithm and model architecture are based on the following publication
 
 > **Öztürk, Hakime, Arzucan Özgür, and Elif Ozkirimli. "DeepDTA: deep drug–target binding affinity prediction." Bioinformatics 34.17 (2018): i821-i829.**
 
-The original source code (Keras) can be found at [hakyuz/DeepDTA](https://github.com/hakyuz/DeepDTA).
+The original source code (Keras) can be found at [hkmztrk/DeepDTA](https://github.com/hkmztrk/DeepDTA).
 
 ---
 
