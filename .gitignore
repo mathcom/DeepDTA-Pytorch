@@ -1,0 +1,14 @@
+# Do not upload
+data
+ckpt
+logs
+
+# container
+.Trash-0
+
+# cache
+.ipynb_checkpoints
+ckpt/.ipynb_checkpoints
+logs/.ipynb_checkpoints
+models/__pycache__
+
